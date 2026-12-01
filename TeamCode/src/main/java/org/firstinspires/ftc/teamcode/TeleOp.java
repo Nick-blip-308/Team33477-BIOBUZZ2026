@@ -41,7 +41,7 @@ public class TeleOp extends OpMode {
     private DcMotor leftBackDrive = null;
     private DcMotor rightFrontDrive = null;
     private DcMotor rightBackDrive = null;
-    // private DcMotorEx launcher = null;
+     private DcMotorEx launcher = null;
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
@@ -66,8 +66,8 @@ public class TeleOp extends OpMode {
         leftBackDrive = hardwareMap.get(DcMotor.class, "left_back_drive");
         rightBackDrive = hardwareMap.get(DcMotor.class, "right_back_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
-        // launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        // windmillServo = hardwareMap.get(CRServo.class, "windmillServo");
+        launcher = hardwareMap.get(DcMotorEx.class, "launcher");
+        windmillServo = hardwareMap.get(CRServo.class, "windmillServo");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
@@ -89,16 +89,16 @@ public class TeleOp extends OpMode {
         rightBackDrive.setZeroPowerBehavior(BRAKE);
         intake.setZeroPowerBehavior(BRAKE);
 
-        // launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        // launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
+        launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
 
         leftIntakeServo.setPower(0);
         rightIntakeServo.setPower(0);
-        // windmillServo.setPower(0);
+        windmillServo.setPower(0);
 
         leftIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
         rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
-        // windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
+        windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         telemetry.addData("Status", "Initialized");
     }
@@ -123,7 +123,7 @@ public class TeleOp extends OpMode {
 
         intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
 
-        // launch();
+        launch();
 
         intake.setPower(intakePower);
         leftIntakeServo.setPower(intakePower);
@@ -166,7 +166,7 @@ public class TeleOp extends OpMode {
         rightBackDrive.setPower(rightBackPower);
     }
 
-    /*
+
     void launch() {
         if (gamepad1.right_bumper) {
             launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
@@ -181,5 +181,4 @@ public class TeleOp extends OpMode {
             windmillServo.setPower(0);
         }
     }
-    */
 }
