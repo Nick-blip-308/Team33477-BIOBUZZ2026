@@ -93,7 +93,7 @@ public class Complexauto extends LinearOpMode {
         rightFrontDrive.setPower(1.0);
         leftBackDrive.setPower(1.0);
         rightBackDrive.setPower(1.0);
-        sleep(1500 );
+        sleep(3000 );
 
 // STEP 2: Turn Left a little (left wheels reverse, right wheels forward)
         leftFrontDrive.setPower(-0.4);

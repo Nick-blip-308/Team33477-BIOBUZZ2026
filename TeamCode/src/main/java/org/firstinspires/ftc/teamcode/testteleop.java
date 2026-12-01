@@ -314,8 +314,8 @@ public class testteleop extends OpMode {
         }
         if (gamepad1.right_trigger > 0.5) ;
         {
-
             intake.setPower(1);
+
         }
 
 
