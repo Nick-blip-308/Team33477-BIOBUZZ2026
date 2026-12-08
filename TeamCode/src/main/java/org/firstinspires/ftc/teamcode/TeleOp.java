@@ -125,13 +125,21 @@ public class TeleOp extends OpMode {
 
         launch();
 
-        intake.setPower(intakePower);
-        leftIntakeServo.setPower(intakePower);
-        rightIntakeServo.setPower(intakePower);
+        if (gamepad1.left_bumper) {
+            intake.setPower(intakePower);
+            leftIntakeServo.setPower(intakePower);
+            rightIntakeServo.setPower(intakePower);
 
-        telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftFrontPower, rightFrontPower);
-        telemetry.addData("Triggers", "left (%.2f), right (%.2f)", gamepad1.left_trigger, gamepad1.right_trigger);
-    }
+        } else {
+
+            intake.setPower(0);
+            leftIntakeServo.setPower(0);
+            rightIntakeServo.setPower(0);
+
+        }
+            telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftFrontPower, rightFrontPower);
+            telemetry.addData("Triggers", "left (%.2f), right (%.2f)", gamepad1.left_trigger, gamepad1.right_trigger);
+        }
 
     /**
      * Code to run ONCE after the driver hits STOP
@@ -168,11 +176,8 @@ public class TeleOp extends OpMode {
 
 
     void launch() {
-        if (gamepad1.right_bumper) {
             launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-        } else {
-            launcher.setVelocity(0);
-        }
+
 
         if (gamepad1.right_bumper && launcher.getVelocity() >= LAUNCHER_MIN_VELOCITY) {
             windmillServo.setPower(1.0);
