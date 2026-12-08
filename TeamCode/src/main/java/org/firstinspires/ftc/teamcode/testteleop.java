@@ -30,6 +30,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 
+
 /**
  * This file includes a teleop (driver-controlled) file for the goBILDA® StarterBot with Mecanum
  * Wheels for the 2026-2027 FIRST® Tech Challenge. On top of a mecanum wheel drivetrain, it uses
@@ -57,8 +58,8 @@ public class testteleop extends OpMode {
     private DcMotor rightBackDrive = null;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
-    //private CRServo leftIntakeServo = null;
-    // private CRServo rightIntakeServo = null;
+    private CRServo leftIntakeServo = null;
+     private CRServo rightIntakeServo = null;
     private CRServo windmillServo = null;
 
 
@@ -113,8 +114,8 @@ public class testteleop extends OpMode {
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windmillServo = hardwareMap.get(CRServo.class, "windmillServo");
-        //leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
-        //rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
+        leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
+        rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -124,10 +125,12 @@ public class testteleop extends OpMode {
          * Reduction or 90 Deg drives may require direction flips
          */
 
-        leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
-        rightFrontDrive.setDirection(DcMotor.Direction.REVERSE);
-        leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
-        rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
+        leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
+        leftBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        intake.setDirection(DcMotor.Direction.FORWARD);
+
 
 
         /*
@@ -234,7 +237,7 @@ public class testteleop extends OpMode {
          * create erratic behavior.
          */
 
-        // intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
+        //intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
 
         launch();
 
@@ -248,7 +251,7 @@ public class testteleop extends OpMode {
          */
 
 
-        intake.setPower(intakePower);
+        intake.setPower(1.0);
 
 
         /*
@@ -294,6 +297,7 @@ public class testteleop extends OpMode {
         rightFrontDrive.setPower(rightFrontPower);
         leftBackDrive.setPower(leftBackPower);
         rightBackDrive.setPower(rightBackPower);
+        launcher.setPower(0.8);
     }
 
     void launch() {
@@ -307,15 +311,21 @@ public class testteleop extends OpMode {
          * Otherwise, we start spinning the launcher down.
          */
 
-        if (gamepad1.left_trigger > 0.5) ;
-        {
-            windmillServo.setPower(1);
+        if (gamepad1.right_trigger > 0.5) {
 
+            windmillServo.setPower(1.0);
+        } else {
+            windmillServo.setPower(0.0);
         }
-        if (gamepad1.right_trigger > 0.5) ;
-        {
-            intake.setPower(1);
 
+        if (gamepad1.left_trigger > 0.5) {
+            intake.setPower(1.0);
+            leftIntakeServo.setPower(1.0);
+            rightIntakeServo.setPower(1.0);
+        } else {
+            intake.setPower(0.0);
+            leftIntakeServo.setPower(0.0);
+            rightIntakeServo.setPower(0.0);
         }
 
 

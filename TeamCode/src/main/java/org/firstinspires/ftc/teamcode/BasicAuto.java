@@ -23,7 +23,8 @@ public class BasicAuto extends LinearOpMode {
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
-    // private CRServo windmillServo = null;
+
+    private CRServo windmillServo = null;
     static final double BACKWARDS_SPEED = -0.6;
     static final double TURN_SPEED = 0.5;
 
@@ -35,7 +36,7 @@ public class BasicAuto extends LinearOpMode {
         rightFrontDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        // windmillServo = hardwareMap.get(CRServo.class, "windmill");
+        windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
@@ -48,13 +49,14 @@ public class BasicAuto extends LinearOpMode {
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         launcher.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
-        rightFrontDrive.setDirection(DcMotor.Direction.REVERSE);
-        leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
-        rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
+        leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
+        leftBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        intake.setDirection(DcMotor.Direction.REVERSE);
         leftIntakeServo.setDirection(DcMotor.Direction.REVERSE);
         rightIntakeServo.setDirection(DcMotor.Direction.FORWARD);
-        // windmillServo.setDirection(DcMotor.Direction.REVERSE);
+        windmillServo.setDirection(DcMotor.Direction.REVERSE);
 
 
         leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -78,15 +80,13 @@ public class BasicAuto extends LinearOpMode {
             telemetry.update();
         }
         launcher.setPower(1.0);
-        leftIntakeServo.setPower(1.0);
-        rightIntakeServo.setPower(1.0);
+        leftIntakeServo.setPower(0.7);
+        rightIntakeServo.setPower(0.7);
         intake.setPower(1.0);
+        windmillServo.setPower(1.0);
         sleep(1000);
 
-        leftIntakeServo.setPower(0);
-        rightIntakeServo.setPower(0);
-        intake.setPower(0);
-        launcher.setPower(0);
+
 
         // STEP 1: Go Forward
         // STEP 1: Strafe Left
