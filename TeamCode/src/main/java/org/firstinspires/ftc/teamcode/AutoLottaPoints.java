@@ -31,8 +31,10 @@ public class AutoLottaPoints extends LinearOpMode {
     public void runOpMode() {
 
         // Initialize the drive system variables.
-        leftFrontDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
-        rightFrontDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+        leftFrontDrive = hardwareMap.get(DcMotor.class, "left_front_drive");
+        rightFrontDrive = hardwareMap.get(DcMotor.class, "right_front_drive");
+        rightBackDrive = hardwareMap.get(DcMotor.class, "right_back_drive");
+        leftBackDrive = hardwareMap.get(DcMotor.class, "left_back_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         // windmillServo = hardwareMap.get(CRServo.class, "windmill");
