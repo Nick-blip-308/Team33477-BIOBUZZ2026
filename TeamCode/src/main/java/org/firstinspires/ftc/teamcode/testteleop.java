@@ -297,7 +297,7 @@ public class testteleop extends OpMode {
         rightFrontDrive.setPower(rightFrontPower);
         leftBackDrive.setPower(leftBackPower);
         rightBackDrive.setPower(rightBackPower);
-        launcher.setPower(0.8);
+        launcher.setPower(0.5);
     }
 
     void launch() {
