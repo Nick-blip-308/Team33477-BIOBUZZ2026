@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.robotcontroller.external.samples.RobotAutoDriveByTime_Linear.FORWARD_SPEED;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -23,8 +25,9 @@ public class AutoLottaPoints extends LinearOpMode {
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
-    // private CRServo windmillServo = null;
+    private CRServo windmillServo = null;
     static final double BACKWARDS_SPEED = -0.6;
+//    static final double FORWARD_SPEED = 0.5;
     static final double TURN_SPEED = 0.5;
 
 
@@ -35,7 +38,7 @@ public class AutoLottaPoints extends LinearOpMode {
         rightFrontDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        // windmillServo = hardwareMap.get(CRServo.class, "windmill");
+        windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
@@ -54,7 +57,7 @@ public class AutoLottaPoints extends LinearOpMode {
         rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
         leftIntakeServo.setDirection(DcMotor.Direction.REVERSE);
         rightIntakeServo.setDirection(DcMotor.Direction.FORWARD);
-        // windmillServo.setDirection(DcMotor.Direction.REVERSE);
+        windmillServo.setDirection(DcMotor.Direction.REVERSE);
 
 
         leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -124,10 +127,10 @@ public class AutoLottaPoints extends LinearOpMode {
 
         launcher.setPower(1.0); // Spin up shooter
         sleep(1000);                // Wait for shooter to reach full speed
-        intake.setPower(1.0);  // Feed game piece into shooter
+        windmillServo.setPower(1.0);  // Feed game piece into shooter
         sleep(1000);
         launcher.setPower(0.0); // Stop shooter
-        intake.setPower(0.0);  // Stop feeder/intake
+        windmillServo.setPower(0.0);  // Stop feeder/intake
 
 
         // STEP 5: Strafe Right towards other flower
@@ -173,22 +176,25 @@ public class AutoLottaPoints extends LinearOpMode {
         intake.setPower(0);
 //
         // Step 2:  Spin right for 1.3 seconds
-//        leftDrive.setPower(TURN_SPEED);
-//        rightDrive.setPower(-TURN_SPEED);
-//        runtime.reset();
-//        while (opModeIsActive() && (runtime.seconds() < 1.3)) {
-//            telemetry.addData("Path", "Leg 2: %4.1f S Elapsed", runtime.seconds());
-//            telemetry.update();
-//        }
-//
-//        // Step 3:  Drive Backward for 1 Second
-//        leftDrive.setPower(-FORWARD_SPEED);
-//        rightDrive.setPower(-FORWARD_SPEED);
-//        runtime.reset();
-//        while (opModeIsActive() && (runtime.seconds() < 1.0)) {
-//            telemetry.addData("Path", "Leg 3: %4.1f S Elapsed", runtime.seconds());
-//            telemetry.update();
-//        }
+         leftFrontDrive.setPower(TURN_SPEED);
+         leftBackDrive.setPower(TURN_SPEED);
+        rightFrontDrive.setPower(-TURN_SPEED);
+         rightBackDrive.setPower(-TURN_SPEED);
+      runtime.reset();
+     while (opModeIsActive() && (runtime.seconds() < 1.3)) {
+          telemetry.addData("Path", "Leg 2: %4.1f S Elapsed", runtime.seconds());
+           telemetry.update();
+       }
+      //  Step 3:  Drive Backward for 1 Second
+        leftFrontDrive.setPower(-FORWARD_SPEED);
+     leftBackDrive.setPower(-FORWARD_SPEED);
+      rightFrontDrive.setPower(-FORWARD_SPEED);
+      rightBackDrive.setPower(-FORWARD_SPEED);
+       runtime.reset();
+        while (opModeIsActive() && (runtime.seconds() < 1.0)) {
+         telemetry.addData("Path", "Leg 3: %4.1f S Elapsed", runtime.seconds());
+            telemetry.update();
+       }
 
         // Step 4:  Stop
 
