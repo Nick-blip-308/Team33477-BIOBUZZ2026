@@ -77,7 +77,7 @@ public class AutoLottaPoints extends LinearOpMode {
         // Step 1:  Drive forward for 3 seconds
         runtime.reset();
 
-        // STEP 1: Shoot preloaded 4 balls
+        // STEP 1.5: Shoot preloaded 4 balls
 
         launcher.setPower(1.0);
 
