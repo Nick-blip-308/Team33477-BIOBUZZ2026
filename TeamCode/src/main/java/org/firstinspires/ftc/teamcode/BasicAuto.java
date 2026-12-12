@@ -23,7 +23,7 @@ public class BasicAuto extends LinearOpMode {
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
-    // private CRServo windmillServo = null;
+    private CRServo windmillServo = null;
     static final double BACKWARDS_SPEED = -0.6;
     static final double TURN_SPEED = 0.5;
 
@@ -35,7 +35,7 @@ public class BasicAuto extends LinearOpMode {
         rightFrontDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        // windmillServo = hardwareMap.get(CRServo.class, "windmill");
+        windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
@@ -54,7 +54,7 @@ public class BasicAuto extends LinearOpMode {
         rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
         leftIntakeServo.setDirection(DcMotor.Direction.REVERSE);
         rightIntakeServo.setDirection(DcMotor.Direction.FORWARD);
-        // windmillServo.setDirection(DcMotor.Direction.REVERSE);
+        windmillServo.setDirection(DcMotor.Direction.REVERSE);
 
 
         leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);

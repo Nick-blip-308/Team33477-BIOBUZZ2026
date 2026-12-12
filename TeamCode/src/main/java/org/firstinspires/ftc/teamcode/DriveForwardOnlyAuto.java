@@ -18,24 +18,34 @@ public class DriveForwardOnlyAuto extends LinearOpMode {
     private DcMotor rightFrontDrive = null;
     private DcMotor rightBackDrive = null;
     static final double BACKWARDS_SPEED = -0.6;
+
+    static final double FORWARD_SPEED = 0.6;
     static final double TURN_SPEED = 0.5;
 
 
     public void runOpMode() {
 
         // Initialize the drive system variables.
-        leftFrontDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
-        rightFrontDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+        leftFrontDrive = hardwareMap.get(DcMotor.class, "left_front_drive");
+        leftBackDrive = hardwareMap.get(DcMotor.class, "left_back_drive");
+        rightFrontDrive = hardwareMap.get(DcMotor.class, "right_front_drive");
+        rightBackDrive = hardwareMap.get(DcMotor.class, "right_back_drive");
+
 
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
-        rightFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        leftBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
-        rightFrontDrive.setDirection(DcMotor.Direction.REVERSE);
+        leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
+        rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
+
 
         // Send telemetry message to signify robot waiting;
         telemetry.addData("Status", "Ready to run");
@@ -63,24 +73,32 @@ public class DriveForwardOnlyAuto extends LinearOpMode {
             telemetry.update();
         }
         leftFrontDrive.setPower(0);
+        leftBackDrive.setPower(0);
         rightFrontDrive.setPower(0);
-        // Step 2:  Spin right for 1.3 seconds
-//        leftDrive.setPower(TURN_SPEED);
-//        rightDrive.setPower(-TURN_SPEED);
-//        runtime.reset();
-//        while (opModeIsActive() && (runtime.seconds() < 1.3)) {
-//            telemetry.addData("Path", "Leg 2: %4.1f S Elapsed", runtime.seconds());
-//            telemetry.update();
-//        }
-//
+        rightBackDrive.setPower(0);
+
+
+     //    Step 2:  Spin right for 1.3 seconds
+    leftFrontDrive.setPower(TURN_SPEED);
+    leftBackDrive.setPower(TURN_SPEED);
+    rightFrontDrive.setPower(-TURN_SPEED);
+    rightBackDrive.setPower(-TURN_SPEED);
+        runtime.reset();
+        while (opModeIsActive() && (runtime.seconds() < 1.3)) {
+            telemetry.addData("Path", "Leg 2: %4.1f S Elapsed", runtime.seconds());
+            telemetry.update();
+       }
+
 //        // Step 3:  Drive Backward for 1 Second
-//        leftDrive.setPower(-FORWARD_SPEED);
-//        rightDrive.setPower(-FORWARD_SPEED);
-//        runtime.reset();
-//        while (opModeIsActive() && (runtime.seconds() < 1.0)) {
-//            telemetry.addData("Path", "Leg 3: %4.1f S Elapsed", runtime.seconds());
-//            telemetry.update();
-//        }
+   leftFrontDrive.setPower(-FORWARD_SPEED);
+   leftBackDrive.setPower(-FORWARD_SPEED);
+   rightFrontDrive.setPower(-FORWARD_SPEED);
+   rightBackDrive.setPower(-FORWARD_SPEED);
+        runtime.reset();
+        while (opModeIsActive() && (runtime.seconds() < 1.0)) {
+            telemetry.addData("Path", "Leg 3: %4.1f S Elapsed", runtime.seconds());
+           telemetry.update();
+      }
 
         // Step 4:  Stop
 
