@@ -23,7 +23,7 @@ public class AutoLottaPoints extends LinearOpMode {
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
-    // private CRServo windmillServo = null;
+    private CRServo windmillServo = null;
     static final double BACKWARDS_SPEED = -0.6;
     static final double TURN_SPEED = 0.5;
 
@@ -35,7 +35,7 @@ public class AutoLottaPoints extends LinearOpMode {
         rightFrontDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        // windmillServo = hardwareMap.get(CRServo.class, "windmill");
+        windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
@@ -54,7 +54,7 @@ public class AutoLottaPoints extends LinearOpMode {
         rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
         leftIntakeServo.setDirection(DcMotor.Direction.REVERSE);
         rightIntakeServo.setDirection(DcMotor.Direction.FORWARD);
-        // windmillServo.setDirection(DcMotor.Direction.REVERSE);
+        windmillServo.setDirection(DcMotor.Direction.REVERSE);
 
 
         leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -71,12 +71,23 @@ public class AutoLottaPoints extends LinearOpMode {
 
         // Step through each leg of the path, ensuring that the OpMode has not been stopped along the way.
 
-        // Step 1:  Drive forward for 3 seconds
         runtime.reset();
 
-        // STEP 1: Shoot preloaded 4 balls
-
         launcher.setPower(1.0);
+
+        // STEP 1: Intake and shoot preloaded 4 balls
+
+        leftFrontDrive.setPower(1.0);
+        rightFrontDrive.setPower(1.0);
+        leftBackDrive.setPower(1.0);
+        rightBackDrive.setPower(1.0);
+        sleep(2000);
+        intake.setPower(1.0);
+        sleep(2000);
+        windmillServo.setPower(1.0);
+        sleep(4000);
+        windmillServo.setPower(0);
+
 
         // STEP 2: Go Forward underneath the hive
         leftFrontDrive.setPower(1.0);
