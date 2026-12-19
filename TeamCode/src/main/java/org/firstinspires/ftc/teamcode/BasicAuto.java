@@ -5,9 +5,10 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous(name = "DriveForwardOnlyAuto", group = "DriveForward")
+@Autonomous(name = "Basicauto", group = "DriveForward")
 
 public class BasicAuto extends LinearOpMode {
 
@@ -32,11 +33,14 @@ public class BasicAuto extends LinearOpMode {
     public void runOpMode() {
 
         // Initialize the drive system variables.
-        leftFrontDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
-        rightFrontDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+
+        leftFrontDrive = hardwareMap.get(DcMotor.class, "left_front_drive");
+        rightFrontDrive = hardwareMap.get(DcMotor.class, "right_front_drive");
+        leftBackDrive = hardwareMap.get(DcMotor.class, "left_back_drive");
+        rightBackDrive = hardwareMap.get(DcMotor.class, "right_back_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        windmillServo = hardwareMap.get(CRServo.class, "windmill");
+        windmillServo = hardwareMap.get(CRServo.class, "windmillServo");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
@@ -53,10 +57,9 @@ public class BasicAuto extends LinearOpMode {
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         leftBackDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
-        intake.setDirection(DcMotor.Direction.REVERSE);
-        leftIntakeServo.setDirection(DcMotor.Direction.REVERSE);
-        rightIntakeServo.setDirection(DcMotor.Direction.FORWARD);
-        windmillServo.setDirection(DcMotor.Direction.REVERSE);
+        intake.setDirection(DcMotor.Direction.FORWARD);
+        windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
+
 
 
         leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -79,29 +82,29 @@ public class BasicAuto extends LinearOpMode {
             telemetry.addData("Path", "Leg 1: %4.1f S Elapsed", runtime.seconds());
             telemetry.update();
         }
-        launcher.setPower(1.0);
-        leftIntakeServo.setPower(0.7);
-        rightIntakeServo.setPower(0.7);
+        launcher.setPower(0.7);
+        leftIntakeServo.setPower(0.55);
+        rightIntakeServo.setPower(0.55);
         intake.setPower(1.0);
         windmillServo.setPower(1.0);
-        sleep(1000);
+        sleep(3000);
 
 
 
         // STEP 1: Go Forward
         // STEP 1: Strafe Left
-        leftFrontDrive.setPower(-0.4);
-        rightFrontDrive.setPower(0.4);
-        leftBackDrive.setPower(0.4);
-        rightBackDrive.setPower(-0.4);
+        leftFrontDrive.setPower(1.0);
+        rightFrontDrive.setPower(-1.0);
+        leftBackDrive.setPower(-1.0);
+        rightBackDrive.setPower(1.0);
         sleep(1500); // Adjust time for how far left you want to go
 
 // STEP 2: Go Forward
-        leftFrontDrive.setPower(0.4);
-        rightFrontDrive.setPower(0.4);
-        leftBackDrive.setPower(0.4);
-        rightBackDrive.setPower(0.4);
-        sleep(1500); // Adjust time for how far forward you want to go
+        leftFrontDrive.setPower(-1.0);
+        rightFrontDrive.setPower(-1.0);
+        leftBackDrive.setPower(-1.0);
+        rightBackDrive.setPower(-1.0);
+        sleep(2000); // Adjust time for how far forward you want to go
 
 // STEP 3: Stop all motors
         leftFrontDrive.setPower(0.0);

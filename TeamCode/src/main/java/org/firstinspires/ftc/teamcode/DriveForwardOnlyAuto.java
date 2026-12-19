@@ -25,8 +25,8 @@ public class DriveForwardOnlyAuto extends LinearOpMode {
     public void runOpMode() {
 
         // Initialize the drive system variables.
-        leftFrontDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
-        rightFrontDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+        leftFrontDrive = hardwareMap.get(DcMotor.class, "left_front_drive");
+        rightFrontDrive = hardwareMap.get(DcMotor.class, "right_front_drive");
 
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.

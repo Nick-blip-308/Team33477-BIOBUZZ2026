@@ -168,6 +168,7 @@ public class testteleop extends OpMode {
         windmillServo.setPower(0);
 
 
+
         /*
          * Much like our drivetrain motors, we set the right intake servo to reverse so that both
          * servos work to pull elements into the intake.
@@ -240,6 +241,7 @@ public class testteleop extends OpMode {
         //intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
 
         launch();
+        intake.setPower(1.0);
 
 
         /*
@@ -251,7 +253,7 @@ public class testteleop extends OpMode {
          */
 
 
-        intake.setPower(1.0);
+
 
 
         /*
@@ -297,7 +299,7 @@ public class testteleop extends OpMode {
         rightFrontDrive.setPower(rightFrontPower);
         leftBackDrive.setPower(leftBackPower);
         rightBackDrive.setPower(rightBackPower);
-        launcher.setPower(0.8);
+        launcher.setPower(0.55);
     }
 
     void launch() {
@@ -327,6 +329,15 @@ public class testteleop extends OpMode {
             leftIntakeServo.setPower(0.0);
             rightIntakeServo.setPower(0.0);
         }
+
+        if(gamepad1.left_bumper) {
+
+            intake.setPower(-1.0);
+        } else {
+            intake.setPower(0.0);
+
+        }
+
 
 
 
